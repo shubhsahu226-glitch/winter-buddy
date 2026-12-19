@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: winter-buddy-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: WEATHER_API_KEY
+        sync: false
+      - key: DEFAULT_LAT
+        value: "28.5450"
+      - key: DEFAULT_LNG
+        value: "77.1926"
+      - key: DEFAULT_CITY
+        value: "Campus Zone"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false

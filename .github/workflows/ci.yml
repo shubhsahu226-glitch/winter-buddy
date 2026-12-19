@@ -1,0 +1,46 @@
+name: Winter Buddy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies & syntax check
+        working-directory: server
+        run: |
+          npm ci
+          node --check src/index.js
+          node --check src/config.js
+          node --check src/auth.js
+          node --check src/db/index.js
+          node --check src/db/localStore.js
+          node --check src/db/supabaseStore.js
+          node --check src/utils/geo.js
+          node --check src/utils/weather.js
+          node --check src/routes/auth.js
+          node --check src/routes/weather.js
+          node --check src/routes/locations.js
+          node --check src/routes/journeys.js
+          node --check src/routes/friends.js
+          node --check src/routes/meets.js
+          node --check src/routes/requests.js
+
+      - name: Install frontend dependencies & build
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
